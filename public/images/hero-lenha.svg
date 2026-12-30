@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c1d18"/>
+      <stop offset="55%" stop-color="#4e3121"/>
+      <stop offset="100%" stop-color="#7c4d2b"/>
+    </linearGradient>
+    <radialGradient id="log1" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#d7a86e"/>
+      <stop offset="70%" stop-color="#a8703c"/>
+      <stop offset="100%" stop-color="#5c361d"/>
+    </radialGradient>
+    <radialGradient id="log2" cx="40%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#e5bc85"/>
+      <stop offset="68%" stop-color="#b87e45"/>
+      <stop offset="100%" stop-color="#6b3e20"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <g opacity="0.92">
+    <circle cx="140" cy="110" r="88" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="320" cy="95" r="96" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="515" cy="115" r="92" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="710" cy="90" r="98" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="910" cy="115" r="94" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="1095" cy="105" r="92" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+
+    <circle cx="85" cy="285" r="96" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="275" cy="275" r="90" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="460" cy="295" r="98" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="655" cy="280" r="92" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="845" cy="295" r="98" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="1045" cy="285" r="96" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+
+    <circle cx="170" cy="465" r="94" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="365" cy="470" r="96" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="565" cy="475" r="92" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="760" cy="465" r="98" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="955" cy="475" r="94" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="1140" cy="470" r="90" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+
+    <circle cx="110" cy="645" r="95" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="305" cy="650" r="92" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="500" cy="645" r="98" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="695" cy="655" r="94" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="890" cy="645" r="96" fill="url(#log2)" stroke="#3a2112" stroke-width="10"/>
+    <circle cx="1085" cy="655" r="94" fill="url(#log1)" stroke="#3a2112" stroke-width="10"/>
+  </g>
+</svg>
