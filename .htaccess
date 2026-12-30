@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to sensitive files
+    RewriteRule ^(\.env|composer\.json|composer\.lock|package\.json|artisan) - [F,L,NC]
+
+    # Route all traffic cleanly into Laravel's public/ directory on shared hosting (Hostinger)
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
