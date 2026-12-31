@@ -65,7 +65,7 @@ class SettingsAndContentSeeder extends Seeder
                 'subtitle' => 'Salamandra a lenha Plamen',
                 'cta_url' => '/products/salamandra-nera-13kw',
                 'image_path' => 'images/lobolenha/home/promo-salamandra-nera.jpg',
-                'highlight_price' => 1134.70,
+                'highlight_price' => 307.50,
                 'theme' => 'dark',
                 'sort_order' => 2,
             ],

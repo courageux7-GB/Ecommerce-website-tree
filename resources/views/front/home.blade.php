@@ -67,7 +67,7 @@
                             </p>
                         </div>
                         <p class="font-display font-black text-3xl text-[#DC2626] mt-4">
-                            {{ Format::eur($promoBottom?->highlight_price ?? 1134.70) }}
+                            {{ Format::eur($promoBottom?->highlight_price ?? 307.50) }}
                         </p>
                     </div>
                     <img

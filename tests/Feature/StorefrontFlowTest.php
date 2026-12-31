@@ -95,6 +95,8 @@ class StorefrontFlowTest extends TestCase
         // Verify historical price snapshot survives catalog price change
         $expectedUnitPrice = (float) $variant->price;
         $this->assertEquals(353.70, $expectedUnitPrice);
+        $stoveVariant = ProductVariant::whereHas('product', fn ($q) => $q->where('slug', 'salamandra-lenha-nera-13kw-plamen'))->firstOrFail();
+        $this->assertEquals(307.50, (float) $stoveVariant->price);
         $variant->update(['price' => 999.99]);
         $this->assertEquals($expectedUnitPrice, (float) $order->items->first()->fresh()->unit_price);
 
