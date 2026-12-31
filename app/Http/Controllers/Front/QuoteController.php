@@ -4,11 +4,15 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProductVariant;
+use App\Models\Setting;
 use App\Services\Quote\QuoteService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 class QuoteController extends Controller
 {
@@ -57,6 +61,21 @@ class QuoteController extends Controller
         }
 
         $quote = $this->quoteService->createQuote($validated, $items, Auth::id());
+
+        try {
+            $adminEmail = Setting::getValue('company_email', config('mail.from.address', 'infomariofelix@gmail.com'));
+            Mail::raw(
+                "Novo pedido de orçamento B2B ({$quote->reference}):\n\n"
+                ."Nome: {$quote->customer_name}\n"
+                ."Empresa: ".($quote->company_name ?: '—')."\n"
+                ."E-mail: {$quote->email}\n"
+                ."Telefone: ".($quote->phone ?: '—')."\n"
+                ."Mensagem:\n{$quote->message}",
+                fn ($m) => $m->to($adminEmail)->replyTo($quote->email, $quote->customer_name)->subject("Novo orçamento {$quote->reference} — Mário & Félix")
+            );
+        } catch (Throwable $e) {
+            Log::error('Failed sending quote alert email', ['quote' => $quote->reference, 'error' => $e->getMessage()]);
+        }
 
         return redirect()
             ->route('quote.create')

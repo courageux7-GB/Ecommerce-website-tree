@@ -6,13 +6,17 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Cart;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Services\Cart\CartService;
 use App\Services\Payment\PaymentService;
 use App\Services\Shipping\ShippingCalculatorService;
 use App\Services\Stock\StockService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Throwable;
 
 class CheckoutService
 {
@@ -141,6 +145,23 @@ class CheckoutService
 
             $this->paymentService->initializePayment($order, $data['payment_method'] ?? 'bank_transfer');
             $this->cartService->clearCart($cart);
+
+            DB::afterCommit(function () use ($order) {
+                $adminEmail = Setting::getValue('company_email', config('mail.from.address', 'infomariofelix@gmail.com'));
+                try {
+                    Mail::raw(
+                        "Nova encomenda recebida na loja Mário & Félix!\n\n"
+                        ."Referência: {$order->reference}\n"
+                        ."Cliente: {$order->customer_name} ({$order->customer_email})\n"
+                        ."Total: €".number_format((float) $order->total, 2, ',', '.')."\n\n"
+                        ."Aceda ao back-office para verificar a encomenda e enviar o IBAN/BIC ao cliente:\n"
+                        .route('admin.orders.show', $order),
+                        fn ($m) => $m->to($adminEmail)->subject("Nova encomenda {$order->reference} — Mário & Félix")
+                    );
+                } catch (Throwable $e) {
+                    Log::error('Failed sending new order alert email', ['order' => $order->reference, 'error' => $e->getMessage()]);
+                }
+            });
 
             return $order->load(['items', 'addresses', 'payments']);
         });

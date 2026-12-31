@@ -5,10 +5,14 @@ namespace App\Http\Controllers\Front;
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\NewsletterSubscriber;
+use App\Models\Setting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Throwable;
 
 class ContactController extends Controller
 {
@@ -31,10 +35,23 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'max:3000'],
         ]);
 
-        ContactMessage::create(array_merge($validated, [
+        $msg = ContactMessage::create(array_merge($validated, [
             'status' => 'new',
             'ip_address' => $request->ip(),
         ]));
+
+        try {
+            $adminEmail = Setting::getValue('company_email', config('mail.from.address', 'infomariofelix@gmail.com'));
+            Mail::raw(
+                "Nova mensagem de contacto recebida:\n\n"
+                ."Nome: {$msg->name}\n"
+                ."E-mail: {$msg->email}\n"
+                ."Mensagem:\n{$msg->message}",
+                fn ($m) => $m->to($adminEmail)->replyTo($msg->email, $msg->name)->subject("Novo contacto de {$msg->name} — Mário & Félix")
+            );
+        } catch (Throwable $e) {
+            Log::error('Failed sending contact alert email', ['error' => $e->getMessage()]);
+        }
 
         return back()->with('success', 'A sua mensagem foi enviada com sucesso. Responderemos o mais brevemente possível.');
     }
