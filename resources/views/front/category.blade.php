@@ -5,7 +5,7 @@
 @section('title', ($category ? $category->name : 'Todos os produtos') . ' — Mário & Félix')
 
 @section('content')
-    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-8">
+    <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-6 sm:py-8" x-data="{ filtersOpen: false }">
         {{-- Breadcrumb --}}
         <nav class="text-xs text-[#525252] mb-5 flex items-center gap-2">
             <a href="{{ route('home') }}" class="hover:text-[#0A0A0A]">Início</a>
@@ -15,8 +15,12 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {{-- Left Sidebar Filters --}}
-            <aside class="lg:col-span-3 space-y-6">
-                <form method="GET" action="{{ route('collections.show', $slug) }}" class="bg-white border-2 border-[#0A0A0A] rounded-[8px] p-5 space-y-6">
+            <aside class="lg:col-span-3 space-y-4 sm:space-y-6">
+                <button type="button" @click="filtersOpen = !filtersOpen" class="lg:hidden w-full flex items-center justify-between px-4 py-3 bg-[#F3F3F3] border-2 border-[#0A0A0A] rounded-[8px] font-display font-extrabold text-sm uppercase text-[#0A0A0A]">
+                    <span>Filtros e categorias</span>
+                    <svg class="w-4 h-4 transition-transform" :class="filtersOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <form method="GET" action="{{ route('collections.show', $slug) }}" :class="filtersOpen ? 'block' : 'hidden lg:block'" class="bg-white border-2 border-[#0A0A0A] rounded-[8px] p-5 space-y-6">
                     <input type="hidden" name="sort" value="{{ $sort }}">
 
                     <div>
@@ -117,7 +121,7 @@
                         </a>
                     </div>
                 @else
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
                         @foreach ($products as $product)
                             <x-product-card :product="$product" />
                         @endforeach

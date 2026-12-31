@@ -15,7 +15,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="bg-white text-[#0A0A0A] font-sans antialiased flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
+<body class="bg-white text-[#0A0A0A] font-sans antialiased flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false, mobileSearchOpen: false }">
 
     {{-- Top Announcement Bar (#DC2626) --}}
     <div class="bg-[#DC2626] text-white border-b border-[#0A0A0A]/10">
@@ -32,22 +32,23 @@
 
     {{-- Main Sticky Header (#0A0A0A) --}}
     <header class="sticky top-0 z-40 bg-[#0A0A0A] text-white shadow-sm">
-        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-            {{-- Mobile Hamburger --}}
-            <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 -ml-2 text-white hover:text-[#DC2626]" aria-label="Abrir menu">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-            </button>
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+            {{-- Left: Mobile Hamburger + Brand Logo --}}
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" @click="mobileMenuOpen = !mobileMenuOpen; mobileSearchOpen = false" class="lg:hidden p-1.5 -ml-1 text-white hover:text-[#DC2626] shrink-0" aria-label="Abrir menu">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                </button>
 
-            {{-- Brand Logo (Mário & Félix — Madeira e Vigas) --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 group">
-                <span class="bg-white rounded-[6px] p-1 flex items-center justify-center shadow-sm">
-                    <img src="{{ asset('images/brand/mario-felix-icon.png') }}" alt="Mário &amp; Félix" class="h-9 w-9 object-contain">
-                </span>
-                <span class="leading-tight">
-                    <span class="block font-display font-black text-white text-lg tracking-tight group-hover:text-[#DC2626] transition">Mário &amp; Félix</span>
-                    <span class="block text-[10px] font-bold tracking-[0.18em] text-[#E5E5E5] uppercase">Madeira e Vigas</span>
-                </span>
-            </a>
+                <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group min-w-0">
+                    <span class="bg-white rounded-[6px] p-1 flex items-center justify-center shadow-sm shrink-0">
+                        <img src="{{ asset('images/brand/mario-felix-icon.png') }}" alt="Mário &amp; Félix" class="h-7 w-7 sm:h-9 sm:w-9 object-contain">
+                    </span>
+                    <span class="leading-tight truncate">
+                        <span class="block font-display font-black text-white text-base sm:text-lg tracking-tight group-hover:text-[#DC2626] transition">Mário &amp; Félix</span>
+                        <span class="block text-[9px] sm:text-[10px] font-bold tracking-[0.14em] sm:tracking-[0.18em] text-[#E5E5E5] uppercase">Madeira e Vigas</span>
+                    </span>
+                </a>
+            </div>
 
             {{-- Desktop Search Bar --}}
             <form action="{{ route('search') }}" method="GET" class="hidden md:flex flex-1 max-w-xl mx-4">
@@ -64,21 +65,25 @@
                 </button>
             </form>
 
-            {{-- Account & Cart Actions --}}
-            <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+            {{-- Mobile Search Icon + Account & Cart Actions --}}
+            <div class="flex items-center gap-3.5 sm:gap-6 shrink-0">
+                <button type="button" @click="mobileSearchOpen = !mobileSearchOpen; mobileMenuOpen = false" class="md:hidden p-1 text-white hover:text-[#DC2626] transition" aria-label="Pesquisar">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+
                 @auth
-                    <a href="{{ route('account.index') }}" class="flex items-center gap-2 text-xs sm:text-sm text-[#E5E5E5] hover:text-[#DC2626] transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+                    <a href="{{ route('account.index') }}" class="flex items-center gap-2 text-xs sm:text-sm text-[#E5E5E5] hover:text-[#DC2626] transition" aria-label="Minha conta">
+                        <svg class="w-6 h-6 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
                         <span class="hidden sm:inline font-medium">Minha conta</span>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="flex items-center gap-2 text-xs sm:text-sm text-[#E5E5E5] hover:text-[#DC2626] transition">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+                    <a href="{{ route('login') }}" class="flex items-center gap-2 text-xs sm:text-sm text-[#E5E5E5] hover:text-[#DC2626] transition" aria-label="Entrar / Criar conta">
+                        <svg class="w-6 h-6 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
                         <span class="hidden sm:inline font-medium">Entrar / Criar conta</span>
                     </a>
                 @endauth
 
-                <a href="{{ route('cart.index') }}" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-[#DC2626] transition">
+                <a href="{{ route('cart.index') }}" class="flex items-center gap-2 text-sm font-semibold text-white hover:text-[#DC2626] transition pr-1 sm:pr-0" aria-label="Carrinho">
                     <span class="relative inline-flex">
                         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>
                         <span class="absolute -top-2 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-[#DC2626] text-white text-[11px] font-bold flex items-center justify-center">
@@ -116,6 +121,14 @@
                 @endforeach
             </div>
         </nav>
+
+        {{-- Mobile Collapsible Search Bar --}}
+        <div x-show="mobileSearchOpen" x-cloak class="md:hidden bg-[#141414] border-t border-white/10 px-3 py-3">
+            <form action="{{ route('search') }}" method="GET" class="flex">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Pesquisar produtos..." class="w-full h-10 px-3 bg-white text-[#0A0A0A] text-sm rounded-l-[4px] focus:outline-none">
+                <button type="submit" class="h-10 px-4 bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-bold rounded-r-[4px]">OK</button>
+            </form>
+        </div>
 
         {{-- Mobile Search & Drawer --}}
         <div x-show="mobileMenuOpen" x-cloak class="lg:hidden bg-[#141414] border-t border-white/10 px-4 py-4 space-y-3">

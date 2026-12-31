@@ -203,7 +203,7 @@
                 @if ($product->allow_quote_request)
                     <a
                         :href="'{{ route('quote.create') }}?variant=' + (selected?.id || '')"
-                        class="block w-full text-center py-3 border-2 border-[#0A0A0A] bg-[#F3F3F3] hover:bg-[#DC2626] text-white font-display font-extrabold text-sm rounded-[6px] transition"
+                        class="block w-full text-center py-3 border-2 border-[#0A0A0A] bg-[#F3F3F3] hover:bg-[#DC2626] text-[#0A0A0A] hover:text-white font-display font-extrabold text-sm rounded-[6px] transition"
                     >
                         Pedir orçamento para várias paletes
                     </a>
@@ -268,7 +268,7 @@
         @if ($relatedProducts->isNotEmpty())
             <section class="mt-14">
                 <h2 class="font-display font-black text-2xl text-[#0A0A0A] mb-6">Produtos relacionados</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                     @foreach ($relatedProducts as $rel)
                         <x-product-card :product="$rel" />
                     @endforeach

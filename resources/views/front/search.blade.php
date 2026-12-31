@@ -31,7 +31,7 @@
                     </div>
                 </div>
             @else
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                     @foreach ($products as $product)
                         <x-product-card :product="$product" />
                     @endforeach

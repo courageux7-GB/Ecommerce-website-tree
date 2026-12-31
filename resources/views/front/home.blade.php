@@ -91,14 +91,14 @@
     </section>
 
     {{-- 2. Mais vendidos --}}
-    <section class="max-w-[1320px] mx-auto px-4 sm:px-6 mt-14">
-        <div class="flex items-end justify-between mb-6">
-            <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] tracking-tight">Mais vendidos</h2>
-            <a href="{{ route('collections.show', 'all') }}" class="text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4">
+    <section class="max-w-[1320px] mx-auto px-3 sm:px-6 mt-10 sm:mt-14">
+        <div class="flex items-end justify-between mb-4 sm:mb-6">
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] uppercase tracking-tight">Mais vendidos</h2>
+            <a href="{{ route('collections.show', 'all') }}" class="text-xs sm:text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4 shrink-0">
                 Ver todos
             </a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             @foreach ($bestsellers as $product)
                 <x-product-card :product="$product" />
             @endforeach
@@ -132,14 +132,14 @@
     </section>
 
     {{-- 4. Comprar por categoria (8 exact tiles with exact photos & subtitles) --}}
-    <section class="max-w-[1320px] mx-auto px-4 sm:px-6 mt-14">
-        <div class="flex items-end justify-between mb-6">
-            <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] tracking-tight">Comprar por categoria</h2>
-            <a href="{{ route('collections.index') }}" class="text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4">
+    <section class="max-w-[1320px] mx-auto px-3 sm:px-6 mt-10 sm:mt-14">
+        <div class="flex items-end justify-between mb-4 sm:mb-6">
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] uppercase tracking-tight">Comprar por categoria</h2>
+            <a href="{{ route('collections.index') }}" class="text-xs sm:text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4 shrink-0">
                 Ver todas
             </a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             @foreach ($featuredCategories as $cat)
                 <a href="{{ route('collections.show', $cat->slug) }}" class="group bg-[#F3F3F3] border-2 border-[#0A0A0A] rounded-[8px] overflow-hidden flex flex-col hover:border-[#DC2626] transition">
                     <div class="aspect-[16/10] bg-white overflow-hidden flex items-center justify-center">
@@ -147,18 +147,18 @@
                             <img
                                 src="{{ asset($cat->image_path) }}"
                                 alt="{{ $cat->name }}"
-                                class="w-full h-full {{ str_ends_with($cat->image_path, '.png') ? 'object-contain p-3' : 'object-cover' }} group-hover:scale-105 transition duration-300"
+                                class="w-full h-full {{ str_ends_with($cat->image_path, '.png') ? 'object-contain p-2 sm:p-3' : 'object-cover' }} group-hover:scale-105 transition duration-300"
                             >
                         @endif
                     </div>
-                    <div class="p-4 flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="font-display font-black text-base text-[#0A0A0A] leading-tight">{{ $cat->name }}</h3>
+                    <div class="p-2.5 sm:p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="font-display font-black text-sm sm:text-base text-[#0A0A0A] leading-tight">{{ $cat->name }}</h3>
                             @if ($cat->description)
-                                <p class="text-xs text-[#525252] mt-0.5">{{ $cat->description }}</p>
+                                <p class="hidden sm:block text-xs text-[#525252] mt-0.5">{{ $cat->description }}</p>
                             @endif
                         </div>
-                        <svg class="w-5 h-5 text-[#0A0A0A] shrink-0 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#0A0A0A] shrink-0 group-hover:translate-x-1 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                     </div>
                 </a>
             @endforeach
@@ -167,17 +167,17 @@
 
     {{-- 5. Salamandras (exact 4 stoves from lobolenha.pt homepage) --}}
     @if ($salamandras->isNotEmpty())
-        <section class="max-w-[1320px] mx-auto px-4 sm:px-6 mt-14">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <section class="max-w-[1320px] mx-auto px-3 sm:px-6 mt-10 sm:mt-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 sm:mb-6">
                 <div>
-                    <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] tracking-tight">Salamandras</h2>
-                    <p class="text-sm text-[#525252] mt-1">De 5,5 a 15 kW, a lenha, a pellets ou mistas.</p>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-[#0A0A0A] uppercase tracking-tight">Salamandras</h2>
+                    <p class="text-xs sm:text-sm text-[#525252] mt-1">De 5,5 a 15 kW, a lenha, a pellets ou mistas.</p>
                 </div>
-                <a href="{{ route('collections.show', 'salamandras') }}" class="text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4">
+                <a href="{{ route('collections.show', 'salamandras') }}" class="text-xs sm:text-sm font-bold text-[#0A0A0A] hover:text-[#DC2626] underline underline-offset-4">
                     Ver todas
                 </a>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                 @foreach ($salamandras as $product)
                     <x-product-card :product="$product" />
                 @endforeach
