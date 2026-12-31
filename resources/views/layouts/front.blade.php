@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-site-verification" content="taUazeKEitm_HIbJj5IdIq5-X-ePjqJbqe-ZCjYXeuM" />
     <meta name="theme-color" content="#DC2626">
     <title>@yield('title', 'Mário & Félix — Madeira e Vigas | Lenha, Briquetes, Pellets e Salamandras')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/brand/mario-felix-icon.png') }}">
