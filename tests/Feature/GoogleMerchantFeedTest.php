@@ -34,6 +34,7 @@ class GoogleMerchantFeedTest extends TestCase
         $this->assertNotEmpty((string) $first->title);
         $this->assertNotEmpty((string) $first->image_link);
         $this->assertMatchesRegularExpression('/^\d+\.\d{2} EUR$/', (string) $first->price);
+        $this->assertEmpty((string) $first->sale_price);
         $this->assertContains((string) $first->availability, ['in_stock', 'out_of_stock']);
         $this->assertSame('new', (string) $first->condition);
         $this->assertSame('PT', (string) $first->shipping->country);

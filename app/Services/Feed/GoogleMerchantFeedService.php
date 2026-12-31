@@ -65,14 +65,7 @@ class GoogleMerchantFeedService
             $xml->writeElement('g:link', route('products.show', $product->slug));
             $xml->writeElement('g:image_link', $imageUrl);
             $xml->writeElement('g:availability', $availability);
-
-            if ($variant->compare_at_price && (float) $variant->compare_at_price > (float) $variant->price) {
-                $xml->writeElement('g:price', number_format((float) $variant->compare_at_price, 2, '.', '').' EUR');
-                $xml->writeElement('g:sale_price', $price);
-            } else {
-                $xml->writeElement('g:price', $price);
-            }
-
+            $xml->writeElement('g:price', $price);
             $xml->writeElement('g:condition', 'new');
             $xml->writeElement('g:brand', $product->brand ?: 'Mário & Félix');
             $xml->writeElement('g:mpn', $variant->sku);
