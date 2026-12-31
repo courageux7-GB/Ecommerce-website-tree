@@ -82,8 +82,10 @@ class StorefrontFlowTest extends TestCase
         $this->assertSame('bank_transfer', $order->payments->first()->provider);
 
         // Verify historical price snapshot survives catalog price change
+        $expectedUnitPrice = (float) $variant->price;
+        $this->assertEquals(353.70, $expectedUnitPrice);
         $variant->update(['price' => 999.99]);
-        $this->assertEquals(449.00, (float) $order->items->first()->fresh()->unit_price);
+        $this->assertEquals($expectedUnitPrice, (float) $order->items->first()->fresh()->unit_price);
 
         // Verify confirmation page shows bank transfer instructions
         $this->get(route('checkout.confirmation', [

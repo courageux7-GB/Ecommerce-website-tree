@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             PelletsCatalogSeeder::class,
             SalamandrasCatalogSeeder::class,
             CaldeirasAcessoriosCatalogSeeder::class,
+            ApplyPriceReductionSeeder::class,
         ]);
     }
 }
