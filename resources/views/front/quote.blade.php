@@ -49,7 +49,7 @@
                         <option value="">Selecionar um produto...</option>
                         @foreach ($variants as $v)
                             <option value="{{ $v->id }}" @selected(old('variant_id', $preselectedVariantId) == $v->id)>
-                                {{ $v->product->name }} — {{ $v->label }} ({{ $v->sku }})
+                                {{ $v->product?->name }} — {{ $v->label }} ({{ $v->sku }})
                             </option>
                         @endforeach
                     </select>

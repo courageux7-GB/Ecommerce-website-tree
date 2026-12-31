@@ -202,6 +202,7 @@
                 {{-- B2B Quote CTA --}}
                 @if ($product->allow_quote_request)
                     <a
+                        href="{{ route('quote.create', ['variant' => $defaultVariant?->id]) }}"
                         :href="'{{ route('quote.create') }}?variant=' + (selected?.id || '')"
                         class="block w-full text-center py-3 border-2 border-[#0A0A0A] bg-[#F3F3F3] hover:bg-[#DC2626] text-[#0A0A0A] hover:text-white font-display font-extrabold text-sm rounded-[6px] transition"
                     >

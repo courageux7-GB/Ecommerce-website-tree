@@ -112,7 +112,13 @@ class StorefrontFlowTest extends TestCase
 
     public function test_b2b_quote_and_contact_forms_persist(): void
     {
-        $variant = ProductVariant::firstOrFail();
+        Mail::fake();
+
+        $this->get('/orcamento')
+            ->assertOk()
+            ->assertSee('Pedir orçamento');
+
+        $variant = ProductVariant::whereHas('product', fn ($q) => $q->where('is_active', true))->firstOrFail();
 
         $this->post('/orcamento', [
             'customer_name' => 'Padaria Central',

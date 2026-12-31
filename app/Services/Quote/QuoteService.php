@@ -35,7 +35,7 @@ class QuoteService
                     continue;
                 }
                 $variant = ProductVariant::with('product')->find($row['variant_id']);
-                if (! $variant) {
+                if (! $variant || ! $variant->product) {
                     continue;
                 }
                 $quote->items()->create([

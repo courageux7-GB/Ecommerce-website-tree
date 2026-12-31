@@ -25,6 +25,7 @@ class QuoteController extends Controller
         $variants = ProductVariant::query()
             ->with('product')
             ->where('is_active', true)
+            ->whereHas('product', fn ($q) => $q->where('is_active', true))
             ->orderBy('product_id')
             ->get();
 
