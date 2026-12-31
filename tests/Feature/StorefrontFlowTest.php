@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OrderReceivedMail;
 use App\Models\Order;
 use App\Models\ProductVariant;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class StorefrontFlowTest extends TestCase
@@ -43,6 +45,8 @@ class StorefrontFlowTest extends TestCase
 
     public function test_guest_checkout_creates_order_snapshot_and_debits_stock(): void
     {
+        Mail::fake();
+
         $variant = ProductVariant::where('sku', 'RO10100_96')->firstOrFail();
         $initialStock = $variant->stock_quantity;
 
@@ -80,6 +84,13 @@ class StorefrontFlowTest extends TestCase
         // Verify bank transfer payment initialized
         $this->assertCount(1, $order->payments);
         $this->assertSame('bank_transfer', $order->payments->first()->provider);
+
+        // Verify immediate order-received email sent to customer (without IBAN)
+        Mail::assertSent(OrderReceivedMail::class, function (OrderReceivedMail $mail) use ($order) {
+            return $mail->hasTo('cliente.teste@example.pt')
+                && $mail->order->id === $order->id
+                && ! str_contains($mail->render(), 'PT50');
+        });
 
         // Verify historical price snapshot survives catalog price change
         $expectedUnitPrice = (float) $variant->price;

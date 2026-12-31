@@ -4,6 +4,7 @@ namespace App\Services\Checkout;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Mail\OrderReceivedMail;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\Setting;
@@ -147,6 +148,12 @@ class CheckoutService
             $this->cartService->clearCart($cart);
 
             DB::afterCommit(function () use ($order) {
+                try {
+                    Mail::to($order->customer_email)->send(new OrderReceivedMail($order));
+                } catch (Throwable $e) {
+                    Log::error('Failed sending order received email to customer', ['order' => $order->reference, 'error' => $e->getMessage()]);
+                }
+
                 $adminEmail = Setting::getValue('company_email', config('mail.from.address', 'infomariofelix@gmail.com'));
                 try {
                     Mail::raw(
