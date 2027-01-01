@@ -116,8 +116,11 @@ class OrderController extends Controller
             'note' => ['nullable', 'string', 'max:1000'],
             'admin_verified' => ['accepted'],
         ], [
+            'beneficiary.required' => 'Deve indicar o nome do beneficiário.',
             'iban.required' => 'Deve introduzir o IBAN antes de enviar ao cliente.',
+            'iban.min' => 'O IBAN deve ter pelo menos 15 caracteres (ex.: PT50 0000 0000 0000 0000 0000 0).',
             'bic.required' => 'Deve introduzir o código BIC / SWIFT antes de enviar ao cliente.',
+            'bic.min' => 'O código BIC / SWIFT deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
             'admin_verified.accepted' => 'Deve confirmar o seu OK após verificação antes de enviar os dados bancários.',
         ]);
 
