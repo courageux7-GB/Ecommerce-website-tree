@@ -113,19 +113,18 @@ class OrderController extends Controller
             'iban' => ['required', 'string', 'min:15', 'max:40'],
             'beneficiary' => ['required', 'string', 'max:255'],
             'bic' => ['nullable', 'string', 'min:8', 'max:20'],
-            'motif' => ['required', 'string', 'max:150'],
+            'motif' => ['nullable', 'string', 'max:150'],
             'admin_verified' => ['accepted'],
         ], [
             'iban.required' => 'Deve introduzir o IBAN antes de enviar ao cliente.',
             'iban.min' => 'O IBAN deve ter pelo menos 15 caracteres (ex.: PT50 0000 0000 0000 0000 0000 0).',
             'beneficiary.required' => 'Deve indicar o Titular da conta.',
             'bic.min' => 'Se preencher o código BIC, este deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
-            'motif.required' => 'Deve indicar o Motivo da transferência.',
             'admin_verified.accepted' => 'Deve confirmar o seu OK após verificação antes de enviar os dados bancários.',
         ]);
 
         $payment = $order->payments()->latest()->firstOrFail();
-        $motif = trim($validated['motif']);
+        $motif = ! empty($validated['motif']) ? trim($validated['motif']) : $order->reference;
 
         $payload = [
             'bank_details_sent' => true,

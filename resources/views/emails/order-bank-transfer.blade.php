@@ -72,9 +72,14 @@
                     </tr>
                 </table>
 
+                <div style="margin:18px 0 0;padding:12px 14px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:4px;font-size:13px;line-height:1.5;color:#0a0a0a;">
+                    <strong>NB:</strong> Após efetuar a transferência bancária, por favor envie o <strong>comprovativo de pagamento</strong> por e-mail (respondendo diretamente a esta mensagem para <a href="mailto:infomariofelix@gmail.com" style="color:#dc2626;font-weight:700;">infomariofelix@gmail.com</a>), indicando a referência <strong>{{ $instructions['motif'] ?? $order->reference }}</strong>, para agilizarmos a validação e o envio.
+                </div>
+
                 <p style="margin:18px 0 0;font-size:12px;color:#737373;border-top:1px solid #e5e5e5;padding-top:14px;">
                     Mário &amp; Félix – Comércio de Madeiras, Lda. · NIPC 509697232<br>
-                    Rua Manuel Simões, nº 3, Brejos do Assa, 2950-057 Palmela, Setúbal, Portugal
+                    Rua Manuel Simões, nº 3, Brejos do Assa, 2950-057 Palmela, Setúbal, Portugal<br>
+                    Telefone: +351 912 254 582 · E-mail: infomariofelix@gmail.com
                 </p>
             </td>
         </tr>

@@ -127,7 +127,7 @@ class AdminBackofficeTest extends TestCase
             ])
             ->assertRedirect();
 
-        Mail::assertSent(OrderBankTransferInstructionsMail::class, fn ($m) => $m->hasTo('maria@example.pt') && str_contains($m->render(), 'Encomenda '.$order->reference));
+        Mail::assertSent(OrderBankTransferInstructionsMail::class, fn ($m) => $m->hasTo('maria@example.pt') && str_contains($m->render(), 'Encomenda '.$order->reference) && str_contains($m->render(), 'comprovativo de pagamento'));
         $this->assertTrue((bool) ($payment->fresh()->instructions_payload['bank_details_sent'] ?? false));
         $this->assertSame('Encomenda '.$order->reference, $payment->fresh()->instructions_payload['motif']);
 

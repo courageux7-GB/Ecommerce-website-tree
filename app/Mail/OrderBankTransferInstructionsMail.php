@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\Setting;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -21,7 +22,10 @@ class OrderBankTransferInstructionsMail extends Mailable
 
     public function envelope(): Envelope
     {
+        $replyEmail = Setting::getValue('company_email', config('mail.from.address', 'infomariofelix@gmail.com'));
+
         return new Envelope(
+            replyTo: [$replyEmail],
             subject: "Encomenda {$this->order->reference} — Instruções de Transferência Bancária | Mário & Félix",
         );
     }

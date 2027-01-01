@@ -50,6 +50,9 @@
                         <p class="font-display font-black text-lg text-[#0A0A0A]">{{ Format::eur($order->total) }}</p>
                     </div>
                 </div>
+                <div class="p-3.5 bg-white border-l-4 border-[#DC2626] rounded-[4px] text-xs sm:text-sm leading-relaxed text-[#0A0A0A]">
+                    <strong>NB:</strong> Após efetuar a transferência bancária, por favor envie o <strong>comprovativo de pagamento</strong> por e-mail para <a href="mailto:infomariofelix@gmail.com" class="text-[#DC2626] font-bold underline">infomariofelix@gmail.com</a>, indicando o motivo <strong>{{ $instructions['motif'] ?? $order->reference }}</strong>, para agilizarmos a validação e o envio.
+                </div>
             </section>
         @else
             <section class="bg-[#F3F3F3] border-2 border-[#0A0A0A] rounded-[6px] p-6 sm:p-8 text-[#0A0A0A] space-y-3">
