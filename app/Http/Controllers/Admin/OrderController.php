@@ -112,15 +112,14 @@ class OrderController extends Controller
         $validated = $request->validate([
             'beneficiary' => ['required', 'string', 'max:255'],
             'iban' => ['required', 'string', 'min:15', 'max:40'],
-            'bic' => ['required', 'string', 'min:8', 'max:20'],
+            'bic' => ['nullable', 'string', 'min:8', 'max:20'],
             'note' => ['nullable', 'string', 'max:1000'],
             'admin_verified' => ['accepted'],
         ], [
             'beneficiary.required' => 'Deve indicar o nome do beneficiário.',
             'iban.required' => 'Deve introduzir o IBAN antes de enviar ao cliente.',
             'iban.min' => 'O IBAN deve ter pelo menos 15 caracteres (ex.: PT50 0000 0000 0000 0000 0000 0).',
-            'bic.required' => 'Deve introduzir o código BIC / SWIFT antes de enviar ao cliente.',
-            'bic.min' => 'O código BIC / SWIFT deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
+            'bic.min' => 'Se preencher o código BIC / SWIFT, este deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
             'admin_verified.accepted' => 'Deve confirmar o seu OK após verificação antes de enviar os dados bancários.',
         ]);
 
@@ -130,7 +129,7 @@ class OrderController extends Controller
             'bank_details_sent' => true,
             'beneficiary' => trim($validated['beneficiary']),
             'iban' => strtoupper(trim($validated['iban'])),
-            'bic' => strtoupper(trim($validated['bic'])),
+            'bic' => ! empty($validated['bic']) ? strtoupper(trim($validated['bic'])) : null,
             'reference' => $order->reference,
             'amount' => (float) $order->total,
             'note' => ! empty($validated['note']) ? $validated['note'] : Setting::getValue(

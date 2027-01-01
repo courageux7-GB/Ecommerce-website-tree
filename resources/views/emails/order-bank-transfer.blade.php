@@ -34,10 +34,12 @@
                         <td style="font-weight:700;">IBAN</td>
                         <td style="font-family:monospace;font-size:14px;font-weight:700;">{{ $instructions['iban'] ?? '' }}</td>
                     </tr>
-                    <tr>
-                        <td style="font-weight:700;">BIC / SWIFT</td>
-                        <td style="font-family:monospace;">{{ $instructions['bic'] ?? '' }}</td>
-                    </tr>
+                    @if (! empty($instructions['bic']))
+                        <tr>
+                            <td style="font-weight:700;">BIC / SWIFT</td>
+                            <td style="font-family:monospace;">{{ $instructions['bic'] }}</td>
+                        </tr>
+                    @endif
                     <tr>
                         <td style="font-weight:700;">Referência (descrição)</td>
                         <td style="font-family:monospace;font-weight:900;color:#dc2626;">{{ $order->reference }}</td>

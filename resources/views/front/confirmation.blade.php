@@ -39,10 +39,12 @@
                         <p class="text-xs uppercase font-bold text-[#525252]">IBAN</p>
                         <p class="font-mono font-bold text-base text-[#0A0A0A]">{{ $instructions['iban'] }}</p>
                     </div>
-                    <div>
-                        <p class="text-xs uppercase font-bold text-[#525252]">BIC / SWIFT</p>
-                        <p class="font-mono font-bold text-[#0A0A0A]">{{ $instructions['bic'] ?? '' }}</p>
-                    </div>
+                    @if (! empty($instructions['bic']))
+                        <div>
+                            <p class="text-xs uppercase font-bold text-[#525252]">BIC / SWIFT</p>
+                            <p class="font-mono font-bold text-[#0A0A0A]">{{ $instructions['bic'] }}</p>
+                        </div>
+                    @endif
                     <div>
                         <p class="text-xs uppercase font-bold text-[#525252]">Referência (descrição)</p>
                         <p class="font-mono font-black text-[#DC2626]">{{ $order->reference }}</p>

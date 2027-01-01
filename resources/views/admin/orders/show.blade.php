@@ -78,8 +78,8 @@
                                             <input type="text" name="iban" required placeholder="PT50 ..." value="{{ old('iban', $payload['iban'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
                                         </div>
                                         <div>
-                                            <label class="block font-bold uppercase mb-1">BIC / SWIFT *</label>
-                                            <input type="text" name="bic" required placeholder="Ex.: BCOMPTPL" value="{{ old('bic', $payload['bic'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
+                                            <label class="block font-bold uppercase mb-1">BIC / SWIFT (opcional)</label>
+                                            <input type="text" name="bic" placeholder="Ex.: BCOMPTPL" value="{{ old('bic', $payload['bic'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
                                         </div>
                                     </div>
                                     <div class="text-xs">

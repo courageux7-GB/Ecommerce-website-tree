@@ -116,12 +116,12 @@ class AdminBackofficeTest extends TestCase
             ->assertOk()
             ->assertSee($order->reference);
 
-        // 2. Verify & send manual IBAN/BIC to customer
+        // 2. Verify & send manual IBAN to customer (with optional BIC omitted)
         $this->actingAs($admin)
             ->post(route('admin.orders.resend-bank-details', $order), [
                 'beneficiary' => 'Mário & Félix – Comércio de Madeiras, Lda.',
                 'iban' => 'PT50000201231234567890154',
-                'bic' => 'BCOMPTPL',
+                'bic' => '',
                 'note' => 'Indique a referência na descrição.',
                 'admin_verified' => '1',
             ])
