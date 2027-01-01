@@ -70,14 +70,15 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'weight_kg' => ['nullable', 'numeric', 'min:0'],
             'stock_quantity' => ['required', 'integer', 'min:0'],
+            'image' => ['nullable', 'image', 'max:5120'],
         ]);
 
-        $product = DB::transaction(function () use ($validated) {
+        $product = DB::transaction(function () use ($request, $validated) {
             $product = Product::create([
                 'category_id' => $validated['category_id'],
                 'name' => $validated['name'],
-                'slug' => $validated['slug'] ?: Str::slug($validated['name']).'-'.Str::lower(Str::random(4)),
-                'brand' => $validated['brand'] ?: 'Lobo Lenha',
+                'slug' => ($validated['slug'] ?? null) ?: Str::slug($validated['name']).'-'.Str::lower(Str::random(4)),
+                'brand' => ($validated['brand'] ?? null) ?: 'Mário & Félix',
                 'badge_text' => $validated['badge_text'] ?? null,
                 'short_description' => $validated['short_description'] ?? null,
                 'description' => $validated['description'] ?? null,
@@ -96,6 +97,10 @@ class ProductController extends Controller
                 'is_default' => true,
                 'is_active' => true,
             ]);
+
+            if ($request->hasFile('image')) {
+                $this->saveUploadedPrimaryImage($product, $request->file('image'));
+            }
 
             return $product;
         });
@@ -123,12 +128,13 @@ class ProductController extends Controller
             'is_active' => ['nullable', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
             'is_bestseller' => ['nullable', 'boolean'],
+            'image' => ['nullable', 'image', 'max:5120'],
         ]);
 
         $product->update([
             'category_id' => $validated['category_id'],
             'name' => $validated['name'],
-            'brand' => $validated['brand'] ?: 'Lobo Lenha',
+            'brand' => ($validated['brand'] ?? null) ?: 'Mário & Félix',
             'badge_text' => $validated['badge_text'] ?? null,
             'short_description' => $validated['short_description'] ?? null,
             'description' => $validated['description'] ?? null,
@@ -136,6 +142,10 @@ class ProductController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'is_bestseller' => $request->boolean('is_bestseller'),
         ]);
+
+        if ($request->hasFile('image')) {
+            $this->saveUploadedPrimaryImage($product, $request->file('image'));
+        }
 
         return back()->with('success', 'Produto atualizado com sucesso.');
     }
@@ -175,11 +185,30 @@ class ProductController extends Controller
                     delta: $delta,
                     type: $delta > 0 ? StockMovementType::Restock : StockMovementType::ManualAdjust,
                     userId: Auth::id(),
-                    note: $validated['stock_note'] ?: 'Ajuste manual em back-office',
+                    note: ($validated['stock_note'] ?? null) ?: 'Ajuste manual em back-office',
                 );
             }
         });
 
         return back()->with('success', "Variante {$variant->sku} atualizada.");
+    }
+
+    private function saveUploadedPrimaryImage(Product $product, \Illuminate\Http\UploadedFile $file): void
+    {
+        $uploadDir = public_path('images/uploads');
+        if (! is_dir($uploadDir)) {
+            mkdir($uploadDir, 0775, true);
+        }
+
+        $filename = Str::slug($product->name).'-'.Str::lower(Str::random(6)).'.'.$file->getClientOriginalExtension();
+        $file->move($uploadDir, $filename);
+
+        $product->images()->update(['is_primary' => false]);
+        $product->images()->create([
+            'path' => 'images/uploads/'.$filename,
+            'alt_text' => $product->name,
+            'is_primary' => true,
+            'sort_order' => 0,
+        ]);
     }
 }

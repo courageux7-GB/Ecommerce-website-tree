@@ -43,7 +43,10 @@ class SettingController extends Controller
 
         foreach ($keys as $key) {
             if ($request->has($key)) {
-                Setting::where('key', $key)->update(['value' => (string) $request->input($key)]);
+                Setting::updateOrCreate(
+                    ['key' => $key],
+                    ['value' => (string) $request->input($key), 'group' => 'store', 'type' => 'string']
+                );
             }
         }
 

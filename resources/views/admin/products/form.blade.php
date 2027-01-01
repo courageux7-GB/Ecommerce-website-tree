@@ -8,6 +8,7 @@
         <form
             action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}"
             method="POST"
+            enctype="multipart/form-data"
             class="bg-white border-2 border-[#0A0A0A] rounded-[8px] p-6 space-y-4"
         >
             @csrf
@@ -49,6 +50,20 @@
                 <textarea name="description" rows="4" class="w-full p-3 text-sm border border-[#D4D4D4] rounded-[6px]">{{ old('description', $product->description) }}</textarea>
             </div>
 
+            <div>
+                <label class="block text-xs font-bold uppercase mb-1">Imagem principal (opcional — JPG/PNG/WebP)</label>
+                <div class="flex items-center gap-4">
+                    @if ($product->exists && $product->images->first())
+                        @php
+                            $rawPath = $product->images->first()->path;
+                            $previewSrc = str_starts_with($rawPath, 'images/') ? asset($rawPath) : asset('storage/' . $rawPath);
+                        @endphp
+                        <img src="{{ $previewSrc }}" alt="{{ $product->name }}" class="w-16 h-16 object-contain border border-[#D4D4D4] rounded bg-white p-1 shrink-0">
+                    @endif
+                    <input type="file" name="image" accept="image/*" class="block w-full text-xs text-[#525252] file:mr-3 file:py-2 file:px-3 file:rounded file:border-0 file:text-xs file:font-bold file:bg-[#F3F3F3] file:text-[#0A0A0A] hover:file:bg-[#E5E5E5]">
+                </div>
+            </div>
+
             <div class="flex flex-wrap gap-6 text-sm pt-2">
                 <label class="flex items-center gap-2"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $product->is_active))> Ativo na loja &amp; GMC</label>
                 <label class="flex items-center gap-2"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $product->is_featured))> Destaque</label>
@@ -67,12 +82,24 @@
                 </div>
             @endif
 
-            <div class="pt-2">
+            <div class="pt-2 flex items-center justify-between gap-4">
                 <button type="submit" class="px-6 py-3 bg-[#0A0A0A] hover:bg-[#DC2626] text-white font-display font-extrabold text-xs uppercase rounded-[6px] cursor-pointer">
                     Guardar produto
                 </button>
             </div>
         </form>
+
+        @if ($product->exists)
+            <div class="flex justify-end -mt-4">
+                <form action="{{ route('admin.products.destroy', $product) }}" method="POST" onsubmit="return confirm('Arquivar este produto da loja?');">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="px-4 py-2 border border-red-600 text-red-700 hover:bg-red-600 hover:text-white font-bold text-xs uppercase rounded-[6px] transition cursor-pointer">
+                        Arquivar produto
+                    </button>
+                </form>
+            </div>
+        @endif
 
         @if ($product->exists)
             <section class="bg-white border-2 border-[#0A0A0A] rounded-[8px] p-6 space-y-4">

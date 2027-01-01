@@ -8,8 +8,10 @@ use App\Mail\PaymentConfirmedMail;
 use App\Models\Order;
 use App\Models\Payment;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use InvalidArgumentException;
+use Throwable;
 
 class PaymentService
 {
@@ -67,7 +69,14 @@ class PaymentService
             $freshPayment = $payment->fresh();
 
             DB::afterCommit(function () use ($order, $freshPayment) {
-                Mail::to($order->customer_email)->send(new PaymentConfirmedMail($order, $freshPayment));
+                try {
+                    Mail::to($order->customer_email)->send(new PaymentConfirmedMail($order, $freshPayment));
+                } catch (Throwable $e) {
+                    Log::error('Failed sending payment confirmed email', [
+                        'order' => $order->reference,
+                        'error' => $e->getMessage(),
+                    ]);
+                }
             });
 
             return $freshPayment;

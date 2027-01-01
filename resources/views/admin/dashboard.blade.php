@@ -23,10 +23,10 @@
             <p class="font-display font-black text-3xl text-[#0A0A0A] mt-1">{{ $stats['quotes_open'] }}</p>
             <p class="text-xs text-[#525252] mt-1">Novos ou em análise</p>
         </div>
-        <div class="bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] rounded-[6px] p-5">
-            <p class="text-xs font-bold uppercase text-[#0A0A0A]">Google Merchant Center</p>
-            <p class="font-display font-black text-3xl text-[#0A0A0A] mt-1">{{ $stats['variants_feed_ready'] }}</p>
-            <a href="{{ route('feeds.google-merchant') }}" target="_blank" class="inline-block text-xs font-extrabold underline mt-1">
+        <div class="bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] rounded-[8px] p-5">
+            <p class="text-xs font-bold uppercase text-[#DC2626]">Google Merchant Center</p>
+            <p class="font-display font-black text-3xl text-white mt-1">{{ $stats['variants_feed_ready'] }}</p>
+            <a href="{{ route('feeds.google-merchant') }}" target="_blank" class="inline-block text-xs text-[#E5E5E5] hover:text-[#DC2626] font-extrabold underline mt-1">
                 SKUs ativos no fluxo XML
             </a>
         </div>
@@ -82,7 +82,7 @@
                         @foreach ($lowStockVariants as $v)
                             <li class="flex justify-between items-center">
                                 <a href="{{ route('admin.products.edit', $v->product_id) }}" class="font-medium hover:text-[#DC2626] truncate pr-2">
-                                    {{ $v->sku }} — {{ $v->product->name }}
+                                    {{ $v->sku }} — {{ $v->product?->name }}
                                 </a>
                                 <span class="px-2 py-0.5 bg-red-100 text-red-800 font-bold rounded shrink-0">{{ $v->stock_quantity }}</span>
                             </li>

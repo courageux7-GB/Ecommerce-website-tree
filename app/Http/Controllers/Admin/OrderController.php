@@ -15,8 +15,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 class OrderController extends Controller
 {
@@ -75,7 +77,7 @@ class OrderController extends Controller
                 'from_status' => $oldStatus->value,
                 'to_status' => $newStatus->value,
                 'user_id' => Auth::id(),
-                'comment' => $validated['comment'] ?: "Estado alterado para {$newStatus->label()}.",
+                'comment' => ($validated['comment'] ?? null) ?: "Estado alterado para {$newStatus->label()}.",
             ]);
 
             if ($newStatus === OrderStatus::Cancelled && $oldStatus !== OrderStatus::Cancelled) {
@@ -139,7 +141,18 @@ class OrderController extends Controller
         $payment->update(['instructions_payload' => $payload]);
         $payment->refresh();
 
-        Mail::to($order->customer_email)->send(new OrderBankTransferInstructionsMail($order, $payment));
+        try {
+            Mail::to($order->customer_email)->send(new OrderBankTransferInstructionsMail($order, $payment));
+        } catch (Throwable $e) {
+            Log::error('Failed sending manual bank transfer instructions email', [
+                'order' => $order->reference,
+                'error' => $e->getMessage(),
+            ]);
+
+            return back()->withErrors([
+                'mail' => "Dados bancários guardados, mas ocorreu um erro ao enviar o e-mail para {$order->customer_email}. Verifique a ligação SMTP e tente novamente.",
+            ]);
+        }
 
         $payment->events()->create([
             'event_type' => 'bank_transfer.verified_and_sent',
