@@ -33,24 +33,31 @@
             <section class="bg-white border-2 border-[#0A0A0A] rounded-[8px] p-5 space-y-4">
                 <h2 class="font-display font-black text-base">Pagamentos (Transferência Bancária)</h2>
                 @foreach ($order->payments as $payment)
-                    @php $payload = $payment->instructions_payload ?? []; @endphp
-                    <div class="p-4 bg-[#F5F5F5] border border-[#D4D4D4] rounded-[6px] space-y-4">
+                    @php
+                        $payload = $payment->instructions_payload ?? [];
+                        $ibanSent = ! empty($payload['bank_details_sent']);
+                        $verifiedAtFormatted = ! empty($payload['verified_at'])
+                            ? \Illuminate\Support\Carbon::parse($payload['verified_at'])->timezone(config('app.timezone'))->format('d/m/Y H:i')
+                            : null;
+                    @endphp
+                    <div class="p-4 bg-[#F5F5F5] border border-[#D4D4D4] rounded-[6px] space-y-4" x-data="{ editIban: {{ ($ibanSent && ! $errors->any()) ? 'false' : 'true' }} }">
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div class="text-sm">
                                 <p class="font-bold">{{ $payment->method_label }} — {{ Format::eur($payment->amount) }}</p>
                                 <p class="text-xs text-[#525252]">
                                     Estado: <strong>{{ $payment->status->label() }}</strong>
-                                    @if (! empty($payload['bank_details_sent']))
-                                        · <span class="text-emerald-700 font-bold">IBAN/BIC enviados</span> ({{ $payload['iban'] ?? '' }})
+                                    @if ($payment->status->value === 'paid' && $payment->paid_at)
+                                        · <span class="text-emerald-700 font-bold">Pago em {{ $payment->paid_at->format('d/m/Y H:i') }}</span>
+                                    @elseif ($ibanSent)
+                                        · <span class="text-emerald-700 font-bold">IBAN enviado — A aguardar receção da transferência</span>
                                     @else
-                                        · <span class="text-[#DC2626] font-bold">A aguardar verificação e envio do IBAN/BIC</span>
+                                        · <span class="text-[#DC2626] font-bold">Passo 1: A aguardar verificação e envio do IBAN</span>
                                     @endif
-                                    @if($payment->paid_at) · Pago em {{ $payment->paid_at->format('d/m/Y H:i') }} @endif
                                 </p>
                             </div>
                             @if ($payment->status->value === 'pending')
                                 @can('payments.confirm')
-                                    <form action="{{ route('admin.payments.confirm', $payment) }}" method="POST" class="flex items-center gap-2">
+                                    <form action="{{ route('admin.payments.confirm', $payment) }}" method="POST" class="flex flex-wrap items-center gap-2">
                                         @csrf
                                         <input type="text" name="transaction_id" placeholder="Ref. bancária (opcional)" class="h-9 px-2.5 text-xs bg-white border border-[#D4D4D4] rounded">
                                         <button type="submit" class="h-9 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase rounded cursor-pointer">
@@ -63,10 +70,46 @@
 
                         @if ($payment->status->value === 'pending')
                             @can('orders.resend_bank_details')
-                                <form action="{{ route('admin.orders.resend-bank-details', $order) }}" method="POST" class="p-4 bg-white border-2 border-[#0A0A0A] rounded-[6px] space-y-3">
+                                @if ($ibanSent)
+                                    {{-- Confirmed Green State Card after IBAN validation --}}
+                                    <div class="p-4 bg-emerald-50 border-2 border-emerald-700 rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div class="space-y-1 text-xs text-[#0A0A0A]">
+                                            <div class="flex items-center gap-2 text-emerald-800 font-display font-extrabold text-sm uppercase">
+                                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>
+                                                <span>Dados bancários enviados ao cliente</span>
+                                            </div>
+                                            <p class="text-[#525252]">
+                                                Enviado para <strong>{{ $order->customer_email }}</strong>@if($verifiedAtFormatted) em {{ $verifiedAtFormatted }}@endif
+                                            </p>
+                                            <p class="pt-1">
+                                                <strong>Beneficiário:</strong> {{ $payload['beneficiary'] ?? '' }} ·
+                                                <strong>IBAN:</strong> <span class="font-mono font-bold">{{ $payload['iban'] ?? '' }}</span>
+                                                @if (! empty($payload['bic']))
+                                                    · <strong>BIC:</strong> <span class="font-mono font-bold">{{ $payload['bic'] }}</span>
+                                                @endif
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            @click="editIban = !editIban"
+                                            class="shrink-0 px-3.5 py-2 bg-white border border-emerald-800 text-emerald-900 hover:bg-emerald-800 hover:text-white font-bold text-xs uppercase rounded transition cursor-pointer"
+                                            x-text="editIban ? 'Fechar edição' : 'Modificar / Reenviar'"
+                                        >
+                                            Modificar / Reenviar
+                                        </button>
+                                    </div>
+                                @endif
+
+                                <form
+                                    x-show="editIban"
+                                    @if($ibanSent) x-cloak @endif
+                                    action="{{ route('admin.orders.resend-bank-details', $order) }}"
+                                    method="POST"
+                                    class="p-4 bg-white border-2 border-[#0A0A0A] rounded-[6px] space-y-3"
+                                >
                                     @csrf
                                     <p class="font-display font-extrabold text-xs uppercase tracking-wider text-[#0A0A0A]">
-                                        Verificação &amp; Envio Manual de IBAN / BIC para {{ $order->customer_email }}
+                                        {{ $ibanSent ? 'Modificar ou Reenviar IBAN para ' . $order->customer_email : 'Verificação & Envio Manual de IBAN para ' . $order->customer_email }}
                                     </p>
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                                         <div>
@@ -91,7 +134,7 @@
                                         <span>Dou o meu OK após verificação da encomenda e dos dados bancários (autorizar envio)</span>
                                     </label>
                                     <button type="submit" class="px-4 py-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-display font-extrabold text-xs uppercase rounded cursor-pointer">
-                                        Dar OK e Enviar IBAN/BIC ao cliente
+                                        {{ $ibanSent ? 'Confirmar e Reenviar IBAN ao cliente' : 'Dar OK e Enviar IBAN ao cliente' }}
                                     </button>
                                 </form>
                             @endcan

@@ -40,7 +40,15 @@
                             <span class="font-semibold">{{ $order->customer_name }}</span>
                             <span class="block text-xs text-[#525252]">{{ $order->customer_email }}</span>
                         </td>
-                        <td class="px-4 py-3 text-xs font-bold">{{ $order->payment_status->label() }}</td>
+                        <td class="px-4 py-3 text-xs font-bold">
+                            <span>{{ $order->payment_status->label() }}</span>
+                            @if ($order->payment_status->value === 'pending')
+                                @php $sent = ! empty($order->payments->first()?->instructions_payload['bank_details_sent']); @endphp
+                                <span class="block mt-0.5 text-[11px] font-bold {{ $sent ? 'text-emerald-700' : 'text-[#DC2626]' }}">
+                                    {{ $sent ? 'IBAN enviado' : 'Enviar IBAN' }}
+                                </span>
+                            @endif
+                        </td>
                         <td class="px-4 py-3">
                             <span class="px-2 py-0.5 bg-[#F3F3F3] rounded text-xs font-semibold">{{ $order->status->label() }}</span>
                         </td>

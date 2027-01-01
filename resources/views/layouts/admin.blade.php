@@ -104,8 +104,9 @@
         </div>
 
         @if (session('success'))
-            <div class="mx-6 mt-4 px-4 py-3 bg-[#0A0A0A] text-[#DC2626] text-sm font-semibold rounded-[6px]">
-                {{ session('success') }}
+            <div class="mx-4 sm:mx-6 mt-4 px-4 py-3 bg-emerald-800 text-white text-sm font-semibold rounded-[6px] flex items-center gap-2.5">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>{{ session('success') }}</span>
             </div>
         @endif
 
