@@ -116,19 +116,20 @@ class AdminBackofficeTest extends TestCase
             ->assertOk()
             ->assertSee($order->reference);
 
-        // 2. Verify & send manual IBAN to customer (with optional BIC omitted)
+        // 2. Verify & send manual IBAN to customer (IBAN, Titular, BIC, Motivo)
         $this->actingAs($admin)
             ->post(route('admin.orders.resend-bank-details', $order), [
-                'beneficiary' => 'Mário & Félix – Comércio de Madeiras, Lda.',
                 'iban' => 'PT50000201231234567890154',
-                'bic' => '',
-                'note' => 'Indique a referência na descrição.',
+                'beneficiary' => 'Mário & Félix – Comércio de Madeiras, Lda.',
+                'bic' => 'BCOMPTPL',
+                'motif' => 'Encomenda '.$order->reference,
                 'admin_verified' => '1',
             ])
             ->assertRedirect();
 
-        Mail::assertSent(OrderBankTransferInstructionsMail::class, fn ($m) => $m->hasTo('maria@example.pt'));
+        Mail::assertSent(OrderBankTransferInstructionsMail::class, fn ($m) => $m->hasTo('maria@example.pt') && str_contains($m->render(), 'Encomenda '.$order->reference));
         $this->assertTrue((bool) ($payment->fresh()->instructions_payload['bank_details_sent'] ?? false));
+        $this->assertSame('Encomenda '.$order->reference, $payment->fresh()->instructions_payload['motif']);
 
         // 3. Admin confirms bank transfer receipt
         $this->actingAs($admin)

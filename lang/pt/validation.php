@@ -31,9 +31,10 @@ return [
     'url' => 'O campo :attribute deve ser um endereço URL válido.',
 
     'attributes' => [
-        'beneficiary' => 'Beneficiário',
+        'beneficiary' => 'Titular',
         'iban' => 'IBAN',
-        'bic' => 'BIC / SWIFT',
+        'bic' => 'BIC',
+        'motif' => 'Motivo',
         'email' => 'e-mail',
         'password' => 'palavra-passe',
         'name' => 'nome',

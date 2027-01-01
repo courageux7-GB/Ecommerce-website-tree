@@ -27,27 +27,27 @@
                     {{ $instructions['note'] ?? 'Efetue a transferência bancária indicando a referência da sua encomenda. A encomenda será processada após receção do pagamento.' }}
                 </p>
                 <div class="bg-white border-2 border-[#0A0A0A] rounded-[6px] p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                    <div>
-                        <p class="text-xs uppercase font-bold text-[#525252]">Beneficiário</p>
-                        <p class="font-bold text-[#0A0A0A]">{{ $instructions['beneficiary'] ?? 'Mário & Félix – Comércio de Madeiras, Lda.' }}</p>
-                    </div>
-                    <div>
-                        <p class="text-xs uppercase font-bold text-[#525252]">Montante a transferir</p>
-                        <p class="font-display font-black text-lg text-[#0A0A0A]">{{ Format::eur($order->total) }}</p>
-                    </div>
                     <div class="sm:col-span-2">
                         <p class="text-xs uppercase font-bold text-[#525252]">IBAN</p>
                         <p class="font-mono font-bold text-base text-[#0A0A0A]">{{ $instructions['iban'] }}</p>
                     </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold text-[#525252]">Titular</p>
+                        <p class="font-bold text-[#0A0A0A]">{{ $instructions['beneficiary'] ?? 'Mário & Félix – Comércio de Madeiras, Lda.' }}</p>
+                    </div>
                     @if (! empty($instructions['bic']))
                         <div>
-                            <p class="text-xs uppercase font-bold text-[#525252]">BIC / SWIFT</p>
+                            <p class="text-xs uppercase font-bold text-[#525252]">BIC</p>
                             <p class="font-mono font-bold text-[#0A0A0A]">{{ $instructions['bic'] }}</p>
                         </div>
                     @endif
                     <div>
-                        <p class="text-xs uppercase font-bold text-[#525252]">Referência (descrição)</p>
-                        <p class="font-mono font-black text-[#DC2626]">{{ $order->reference }}</p>
+                        <p class="text-xs uppercase font-bold text-[#525252]">Motivo</p>
+                        <p class="font-mono font-black text-[#DC2626]">{{ $instructions['motif'] ?? $order->reference }}</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase font-bold text-[#525252]">Montante a transferir</p>
+                        <p class="font-display font-black text-lg text-[#0A0A0A]">{{ Format::eur($order->total) }}</p>
                     </div>
                 </div>
             </section>

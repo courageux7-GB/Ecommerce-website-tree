@@ -110,31 +110,34 @@ class OrderController extends Controller
     public function resendBankDetails(Request $request, Order $order): RedirectResponse
     {
         $validated = $request->validate([
-            'beneficiary' => ['required', 'string', 'max:255'],
             'iban' => ['required', 'string', 'min:15', 'max:40'],
+            'beneficiary' => ['required', 'string', 'max:255'],
             'bic' => ['nullable', 'string', 'min:8', 'max:20'],
-            'note' => ['nullable', 'string', 'max:1000'],
+            'motif' => ['required', 'string', 'max:150'],
             'admin_verified' => ['accepted'],
         ], [
-            'beneficiary.required' => 'Deve indicar o nome do beneficiário.',
             'iban.required' => 'Deve introduzir o IBAN antes de enviar ao cliente.',
             'iban.min' => 'O IBAN deve ter pelo menos 15 caracteres (ex.: PT50 0000 0000 0000 0000 0000 0).',
-            'bic.min' => 'Se preencher o código BIC / SWIFT, este deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
+            'beneficiary.required' => 'Deve indicar o Titular da conta.',
+            'bic.min' => 'Se preencher o código BIC, este deve ter pelo menos 8 caracteres (ex.: BCOMPTPL).',
+            'motif.required' => 'Deve indicar o Motivo da transferência.',
             'admin_verified.accepted' => 'Deve confirmar o seu OK após verificação antes de enviar os dados bancários.',
         ]);
 
         $payment = $order->payments()->latest()->firstOrFail();
+        $motif = trim($validated['motif']);
 
         $payload = [
             'bank_details_sent' => true,
-            'beneficiary' => trim($validated['beneficiary']),
             'iban' => strtoupper(trim($validated['iban'])),
+            'beneficiary' => trim($validated['beneficiary']),
             'bic' => ! empty($validated['bic']) ? strtoupper(trim($validated['bic'])) : null,
-            'reference' => $order->reference,
+            'motif' => $motif,
+            'reference' => $motif,
             'amount' => (float) $order->total,
-            'note' => ! empty($validated['note']) ? $validated['note'] : Setting::getValue(
+            'note' => Setting::getValue(
                 'bank_transfer_instructions',
-                'Indique a referência da sua encomenda na descrição da transferência. A encomenda será processada após confirmação da receção do pagamento.'
+                'Indique o motivo da transferência na descrição bancária. A encomenda será processada após confirmação da receção do pagamento.'
             ),
             'verified_by' => Auth::id(),
             'verified_at' => now()->toIso8601String(),
@@ -162,12 +165,14 @@ class OrderController extends Controller
                 'verified_by' => Auth::id(),
                 'to' => $order->customer_email,
                 'iban' => $payload['iban'],
+                'beneficiary' => $payload['beneficiary'],
                 'bic' => $payload['bic'],
+                'motif' => $payload['motif'],
             ],
             'processed_at' => now(),
         ]);
 
-        return back()->with('success', "Verificação OK — Dados bancários (IBAN/BIC) enviados por e-mail para {$order->customer_email}.");
+        return back()->with('success', "Verificação OK — Dados bancários enviados por e-mail para {$order->customer_email}.");
     }
 
     public function storeShipment(Request $request, Order $order): RedirectResponse

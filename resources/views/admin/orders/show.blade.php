@@ -82,11 +82,12 @@
                                                 Enviado para <strong>{{ $order->customer_email }}</strong>@if($verifiedAtFormatted) em {{ $verifiedAtFormatted }}@endif
                                             </p>
                                             <p class="pt-1">
-                                                <strong>Beneficiário:</strong> {{ $payload['beneficiary'] ?? '' }} ·
-                                                <strong>IBAN:</strong> <span class="font-mono font-bold">{{ $payload['iban'] ?? '' }}</span>
+                                                <strong>IBAN:</strong> <span class="font-mono font-bold">{{ $payload['iban'] ?? '' }}</span> ·
+                                                <strong>Titular:</strong> {{ $payload['beneficiary'] ?? '' }}
                                                 @if (! empty($payload['bic']))
                                                     · <strong>BIC:</strong> <span class="font-mono font-bold">{{ $payload['bic'] }}</span>
                                                 @endif
+                                                · <strong>Motivo:</strong> <span class="font-mono font-bold">{{ $payload['motif'] ?? $order->reference }}</span>
                                             </p>
                                         </div>
                                         <button
@@ -111,23 +112,23 @@
                                     <p class="font-display font-extrabold text-xs uppercase tracking-wider text-[#0A0A0A]">
                                         {{ $ibanSent ? 'Modificar ou Reenviar IBAN para ' . $order->customer_email : 'Verificação & Envio Manual de IBAN para ' . $order->customer_email }}
                                     </p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                                        <div>
-                                            <label class="block font-bold uppercase mb-1">Beneficiário *</label>
-                                            <input type="text" name="beneficiary" required value="{{ old('beneficiary', $payload['beneficiary'] ?? 'Mário & Félix – Comércio de Madeiras, Lda.') }}" class="w-full h-9 px-2.5 border border-[#D4D4D4] rounded">
-                                        </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                                         <div>
                                             <label class="block font-bold uppercase mb-1">IBAN *</label>
                                             <input type="text" name="iban" required placeholder="PT50 ..." value="{{ old('iban', $payload['iban'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
                                         </div>
                                         <div>
-                                            <label class="block font-bold uppercase mb-1">BIC / SWIFT (opcional)</label>
-                                            <input type="text" name="bic" placeholder="Ex.: BCOMPTPL" value="{{ old('bic', $payload['bic'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
+                                            <label class="block font-bold uppercase mb-1">Titular *</label>
+                                            <input type="text" name="beneficiary" required value="{{ old('beneficiary', $payload['beneficiary'] ?? 'Mário & Félix – Comércio de Madeiras, Lda.') }}" class="w-full h-9 px-2.5 border border-[#D4D4D4] rounded">
                                         </div>
-                                    </div>
-                                    <div class="text-xs">
-                                        <label class="block font-bold uppercase mb-1">Instruções adicionais (opcional)</label>
-                                        <input type="text" name="note" value="{{ old('note', $payload['note'] ?? '') }}" class="w-full h-9 px-2.5 border border-[#D4D4D4] rounded">
+                                        <div>
+                                            <label class="block font-bold uppercase mb-1">BIC</label>
+                                            <input type="text" name="bic" placeholder="Ex.: BCOMPTPL (opcional)" value="{{ old('bic', $payload['bic'] ?? '') }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
+                                        </div>
+                                        <div>
+                                            <label class="block font-bold uppercase mb-1">Motivo *</label>
+                                            <input type="text" name="motif" required value="{{ old('motif', $payload['motif'] ?? $order->reference) }}" class="w-full h-9 px-2.5 font-mono border border-[#D4D4D4] rounded">
+                                        </div>
                                     </div>
                                     <label class="flex items-center gap-2 text-xs font-bold text-[#0A0A0A] cursor-pointer">
                                         <input type="checkbox" name="admin_verified" value="1" required class="w-4 h-4 accent-[#DC2626]">
